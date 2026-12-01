@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helena Almeida | Fotografia de Casamentos &amp; Família</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Editorial) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        sand: '#EFECE6',
+                        terracotta: '#B88B6A',
+                        terracottaDark: '#9E7354',
+                        charcoal: '#2C2A29',
+                        warmGray: '#6E6A67'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Editorial Animations & Utilities */
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Subtle Ken Burns Effect for Hero Background */
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.07) translate(-1%, -0.5%);
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+        }
+
+        .animate-ken-burns {
+            animation: kenBurns 24s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* Masonry Layout Helper */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B88B6A;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+    <!-- ==================== HEADER / NAVEGAÇÃO ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12 text-white">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#inicio" class="group flex flex-col">
+                <span class="font-editorial text-2xl md:text-3xl tracking-wide font-medium transition-colors duration-300">
+                    Helena Almeida
+                </span>
+                <span class="text-[10px] uppercase tracking-[0.28em] opacity-80 font-light">
+                    Fotografia &amp; Memórias
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wide font-light">
+                <a href="#inicio" class="nav-link hover:text-terracotta transition-colors duration-300">Início</a>
+                <a href="#sobre" class="nav-link hover:text-terracotta transition-colors duration-300">Sobre</a>
+                <a href="#portfolio" class="nav-link hover:text-terracotta transition-colors duration-300">Portfólio</a>
+                <a href="#regioes" class="nav-link hover:text-terracotta transition-colors duration-300">Regiões</a>
+                <a href="#experiencias" class="nav-link hover:text-terracotta transition-colors duration-300">Experiências</a>
+                <a href="#como-funciona" class="nav-link hover:text-terracotta transition-colors duration-300">Como Funciona</a>
+                <a href="#faq" class="nav-link hover:text-terracotta transition-colors duration-300">FAQ</a>
+            </nav>
+
+            <!-- CTA Button & Mobile Menu Toggle -->
+            <div class="flex items-center space-x-4">
+                <a href="#contato" id="nav-cta" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium border border-white/60 hover:bg-terracotta hover:border-terracotta hover:text-white transition-all duration-300">
+                    <span>Agendar Sessão</span>
+                </a>
+                
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-cream text-charcoal rounded-2xl shadow-xl p-6 border border-sand transition-all duration-300">
+            <nav class="flex flex-col space-y-4 text-center text-base">
+                <a href="#inicio" class="mobile-link py-1 hover:text-terracotta transition-colors">Início</a>
+                <a href="#sobre" class="mobile-link py-1 hover:text-terracotta transition-colors">Sobre</a>
+                <a href="#portfolio" class="mobile-link py-1 hover:text-terracotta transition-colors">Portfólio</a>
+                <a href="#regioes" class="mobile-link py-1 hover:text-terracotta transition-colors">Regiões</a>
+                <a href="#experiencias" class="mobile-link py-1 hover:text-terracotta transition-colors">Experiências</a>
+                <a href="#como-funciona" class="mobile-link py-1 hover:text-terracotta transition-colors">Como Funciona</a>
+                <a href="#faq" class="mobile-link py-1 hover:text-terracotta transition-colors">FAQ</a>
+                <a href="#contato" class="mobile-link mt-2 inline-block w-full py-3 rounded-full bg-terracotta text-white text-xs uppercase tracking-widest font-medium">
+                    Agendar Sessão
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="relative h-screen min-h-[650px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Subtle Ken Burns Zoom -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1600x900/2C2A29/FAF8F5?text=Helena+Almeida+Fotografia';"
+                alt="Casal caminhando ao pôr do sol em ensaio fotográfico" 
+                class="w-full h-full object-cover object-center animate-ken-burns"
+            >
+            <!-- Editorial Warm Dark Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal/55 via-charcoal/35 to-charcoal/65"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-cream mt-12">
+            <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-cream/90 mb-5 reveal">
+                Histórias reais sob a luz natural
+            </p>
+            <h1 class="font-editorial text-4xl sm:text-6xl md:text-7xl font-normal leading-[1.12] mb-6 reveal reveal-delay-100">
+                Eternizando o afeto que vive nos <span class="italic font-normal text-sand">pequenos gestos</span>.
+            </h1>
+            <p class="max-w-xl mx-auto text-sm sm:text-base md:text-lg text-cream/90 font-light leading-relaxed mb-10 reveal reveal-delay-200">
+                Fotografia documental e poética de casamentos intimistas e ensaios em família em São Paulo e por todo o Brasil.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal reveal-delay-300">
+                <a href="#contato" class="w-full sm:w-auto px-8 py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                    Agendar Sessão
+                </a>
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/40 text-white text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300">
+                    Explorar Portfólio
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#sobre" aria-label="Rolar para baixo" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/75 hover:text-white transition-colors animate-bounce">
+            <i data-lucide="arrow-down" class="w-5 h-5 font-light"></i>
+        </a>
+    </section>
+
+    <!-- ==================== SOBRE A FOTÓGRAFA ==================== -->
+    <section id="sobre" class="py-24 md:py-32 px-6 md:px-12 bg-cream">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Photographer Portrait with Editorial Frame -->
+            <div class="lg:col-span-5 relative reveal">
+                <div class="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5] bg-sand">
+                    <img 
+                        src="https://images.unsplash.com/photo-1613250432749-71a4f5002dac?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/2C2A29?text=Helena+Almeida';"
+                        alt="Helena Almeida segurando sua câmera fotográfica" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    >
+                </div>
+                <!-- Floating Decorative Card -->
+                <div class="hidden sm:block absolute -bottom-6 -right-6 bg-sand border border-terracotta/20 rounded-2xl p-6 shadow-md max-w-[220px]">
+                    <p class="font-editorial text-3xl text-terracotta font-medium">8+ anos</p>
+                    <p class="text-xs text-warmGray mt-1 leading-relaxed">Contando histórias de amor, maternidade e reencontros.</p>
+                </div>
+            </div>
+
+            <!-- Story & Philosophy -->
+            <div class="lg:col-span-7 reveal reveal-delay-100">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3">
+                    Sobre Mim
+                </span>
+                <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal leading-tight mb-6">
+                    Olá, eu sou a Helena. Acredito na beleza das memórias sem roteiro.
+                </h2>
+                <div class="space-y-4 text-warmGray font-light leading-relaxed text-base">
+                    <p>
+                        Minha paixão pela fotografia nasceu observando álbuns antigos da minha avó — aquelas imagens amareladas pelo tempo onde o que mais importava não era a pose perfeita, mas o brilho nos olhos e o abraço apertado.
+                    </p>
+                    <p>
+                        Hoje, dedico meu olhar a registrar <strong class="font-medium text-charcoal">casamentos intimistas</strong> e <strong class="font-medium text-charcoal">ensaios em família</strong> com direção leve e sensível. Trabalho exclusivamente com luz natural, buscando o dourado do fim de tarde e a espontaneidade de uma risada verdadeira.
+                    </p>
+                    <p>
+                        Mais do que entregar fotografias, meu propósito é criar uma experiência tranquila, onde você e quem você ama possam simplesmente estar presentes, sentindo cada instante.
+                    </p>
+                </div>
+
+                <!-- Pillars -->
+                <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-sand">
+                    <div>
+                        <p class="font-editorial text-xl sm:text-2xl text-charcoal">Luz Natural</p>
+                        <p class="text-xs text-warmGray mt-1">Cores quentes e orgânicas</p>
+                    </div>
+                    <div>
+                        <p class="font-editorial text-xl sm:text-2xl text-charcoal">Direção Afetiva</p>
+                        <p class="text-xs text-warmGray mt-1">Sem poses engessadas</p>
+                    </div>
+                    <div>
+                        <p class="font-editorial text-xl sm:text-2xl text-charcoal">Entrega Ágil</p>
+                        <p class="text-xs text-warmGray mt-1">Galeria online em 15 dias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== POR TRÁS DAS LENTES ==================== -->
+
+
+    <!-- ==================== PORTFÓLIO INTERATIVO ==================== -->
+    <section id="portfolio" class="py-24 md:py-32 px-6 md:px-12 bg-sand/60">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header & Filter Controls -->
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3">
+                    Curadoria de Histórias
+                </span>
+                <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">
+                    Fragmentos de Afeto
+                </h2>
+                <p class="text-warmGray font-light text-sm sm:text-base">
+                    Cada encontro possui seu próprio ritmo. Explore alguns dos momentos que tive o privilégio de testemunhar.
+                </p>
+
+                <!-- Filter Buttons -->
+                <div class="inline-flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-cream rounded-full border border-terracotta/15 shadow-sm" role="tablist">
+                    <button data-filter="todos" class="filter-btn active px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all duration-300 bg-charcoal text-cream">
+                        Todos
+                    </button>
+                    <button data-filter="casamentos" class="filter-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all duration-300 text-warmGray hover:text-charcoal">
+                        Casamentos
+                    </button>
+                    <button data-filter="familia" class="filter-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-all duration-300 text-warmGray hover:text-charcoal">
+                        Família
+                    </button>
+                </div>
+            </div>
+
+            <!-- Masonry Gallery Grid -->
+            <div id="gallery-grid" class="masonry-grid">
+                
+                <!-- Item 1: Casamento -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="casamentos" data-title="Camila &amp; Rafael — Casamento no Campo" data-location="Fazenda Vila Rica, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/2C2A29?text=Casamento';"
+                        alt="Noivos sorrindo ao ar livre durante cerimônia" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Casamento</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">Camila &amp; Rafael</h3>
+                        <p class="text-xs text-cream/80 font-light">Fazenda Vila Rica, SP</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Família -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="familia" data-title="Família Oliveira — Tarde no Parque" data-location="Parque Burle Marx, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFECE6/2C2A29?text=Ensaio+Familia';"
+                        alt="Pais caminhando de mãos dadas com filho pequeno" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Família</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">Família Oliveira</h3>
+                        <p class="text-xs text-cream/80 font-light">Parque Burle Marx, SP</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Casamento -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="casamentos" data-title="Mariana &amp; Lucas — Elopement na Serra" data-location="Campos do Jordão, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x1100/EFECE6/2C2A29?text=Casamento';"
+                        alt="Detalhes das mãos dos noivos com alianças e buquê" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Casamento</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">Mariana &amp; Lucas</h3>
+                        <p class="text-xs text-cream/80 font-light">Campos do Jordão, SP</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Família -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="familia" data-title="A Espera de Clara — Ensaio Gestante" data-location="Ensaio em Casa, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/2C2A29?text=Maternidade';"
+                        alt="Mãe abraçando criança com luz suave da janela" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Família</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">A Doce Espera</h3>
+                        <p class="text-xs text-cream/80 font-light">Ensaio Lifestyle em Casa</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Casamento -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="casamentos" data-title="Beatriz &amp; Thiago — Pôr do Sol na Praia" data-location="Ilhabela, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x950/EFECE6/2C2A29?text=Casamento';"
+                        alt="Casal abraçado durante ensaio pré-wedding" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Casamento</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">Beatriz &amp; Thiago</h3>
+                        <p class="text-xs text-cream/80 font-light">Ilhabela, Litoral Norte</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Família -->
+                <div class="masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-sand shadow-sm cursor-pointer reveal" data-category="familia" data-title="Domingo em Família — Laços" data-location="Vinhedo, SP">
+                    <img 
+                        src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=1200&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x700/EFECE6/2C2A29?text=Familia';"
+                        alt="Família rindo junta no campo ao entardecer" 
+                        class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-cream">
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Família</span>
+                        <h3 class="font-editorial text-2xl mt-0.5">Laços &amp; Risos</h3>
+                        <p class="text-xs text-cream/80 font-light">Interior de São Paulo</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REGIÕES ATENDIDAS ==================== -->
+  <!-- REGIÕES ATENDIDAS -->
+  <section id="regioes" class="py-24 md:py-32 px-6 md:px-12 bg-cream">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal">
+        <span class="text-xs uppercase tracking-[.25em] text-terracotta font-medium">De onde vêm as histórias</span>
+        <h2 class="text-4xl sm:text-5xl leading-tight mt-3 mb-6">Onde as histórias acontecem</h2>
+        <p class="text-warmGray font-light leading-relaxed mb-5">Com base em São Paulo, fotografo histórias em diferentes cidades e destinos. Gosto de conhecer lugares novos e encontrar a luz, os cenários e os detalhes que tornam cada encontro único.</p>
+        <p class="text-warmGray font-light leading-relaxed mb-8">Se você está planejando um casamento no campo, um ensaio na praia ou um encontro em família, podemos conversar sobre a melhor forma de chegar até você.</p>
+        <a href="#contato" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-terracotta text-white text-xs uppercase tracking-widest hover:bg-terracottaDark transition-colors">Consultar minha região <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 reveal reveal-delay-100">
+        <article class="bg-sand/70 border border-terracotta/15 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-cream text-terracotta flex items-center justify-center mb-5"><i data-lucide="building-2"></i></div>
+          <p class="text-[11px] uppercase tracking-widest text-terracotta mb-2">Base de atendimento</p>
+          <h3 class="text-2xl mb-2">São Paulo</h3>
+          <p class="text-sm text-warmGray font-light leading-relaxed">Capital, Grande São Paulo e cidades próximas.</p>
+        </article>
+        <article class="bg-sand/70 border border-terracotta/15 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-cream text-terracotta flex items-center justify-center mb-5"><i data-lucide="trees"></i></div>
+          <p class="text-[11px] uppercase tracking-widest text-terracotta mb-2">Interior paulista</p>
+          <h3 class="text-2xl mb-2">Interior de SP</h3>
+          <p class="text-sm text-warmGray font-light leading-relaxed">Campinas, Jundiaí, Vinhedo, Piracicaba e região.</p>
+        </article>
+        <article class="sm:col-span-2 bg-charcoal text-cream rounded-2xl p-7 md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 shrink-0 rounded-full bg-white/10 text-terracotta flex items-center justify-center"><i data-lucide="plane"></i></div>
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-terracotta mb-2">Também viajo</p>
+              <h3 class="text-2xl mb-2">Outros destinos do Brasil</h3>
+              <p class="text-sm text-cream/75 font-light leading-relaxed">Atendimento em outros estados mediante consulta de agenda e planejamento de deslocamento. O orçamento considera o destino e as necessidades de cada projeto.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="max-w-7xl mx-auto text-xs text-warmGray/80 mt-8">* As cidades e condições de deslocamento devem ser confirmadas no momento do orçamento.</p>
+  </section>
+
+    <!-- ==================== EXPERIÊNCIAS / PACOTES ==================== -->
+    <section id="experiencias" class="py-24 md:py-32 px-6 md:px-12 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3">
+                    Investimento &amp; Formatos
+                </span>
+                <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">
+                    Experiências Fotográficas
+                </h2>
+                <p class="text-warmGray font-light text-sm sm:text-base">
+                    Cada proposta pode ser personalizada de acordo com a história, o tempo e o sonho de cada família ou casal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Golden Hour / Ensaio -->
+                <div class="bg-sand/50 border border-terracotta/15 rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-500 reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-terracotta mb-6 shadow-sm">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Ensaio ao Ar Livre</span>
+                        <h3 class="font-editorial text-3xl text-charcoal mt-1 mb-3">Golden Hour</h3>
+                        <p class="text-sm text-warmGray font-light leading-relaxed mb-6">
+                            Ideal para pré-wedding, gestantes ou celebração de ciclos. Aproveitamos a luz dourada do fim de tarde em locação externa.
+                        </p>
+                        <ul class="space-y-3 text-sm text-charcoal/90 font-light border-t border-terracotta/15 pt-6 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Até 2 horas de sessão fotográfica</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Consultoria de figurino e locação</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Mínimo de 60 fotos em alta resolução</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Galeria privada online para download</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-xs text-warmGray mb-1">Insvestimento</p>
+                        <p class="font-editorial text-3xl text-charcoal mb-6">Sob Consulta</p>
+                        <a href="#contato" data-package="Ensaio Golden Hour" class="select-package-btn block w-full text-center py-3.5 rounded-full border border-charcoal text-charcoal hover:bg-charcoal hover:text-cream text-xs uppercase tracking-widest font-medium transition-colors duration-300">
+                            Solicitar Data
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Casamentos Intimistas (Destaque) -->
+                <div class="bg-charcoal text-cream rounded-2xl p-8 md:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden hover:-translate-y-1 transition-all duration-500 reveal reveal-delay-100">
+                    <!-- Subtle Accent Badge -->
+                    <div class="absolute top-6 right-6 bg-terracotta/20 border border-terracotta/40 text-terracotta text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
+                        Mais Procurado
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-terracotta mb-6">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Celebrações</span>
+                        <h3 class="font-editorial text-3xl text-cream mt-1 mb-3">Casamentos Intimistas</h3>
+                        <p class="text-sm text-cream/75 font-light leading-relaxed mb-6">
+                            Cobertura documental completa para mini weddings, casamentos no campo ou praia com foco total na emoção genuína.
+                        </p>
+                        <ul class="space-y-3 text-sm text-cream/90 font-light border-t border-white/15 pt-6 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Até 8 horas de cobertura contínua</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Prévia com 30 fotos em até 48 horas</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>400+ fotografias tratadas individualmente</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Caixa de linho artesanal com 20 cópias Fine Art</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cream/60 mb-1">Insvestimento</p>
+                        <p class="font-editorial text-3xl text-cream mb-6">Sob Consulta</p>
+                        <a href="#contato" data-package="Casamento Intimista" class="select-package-btn block w-full text-center py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs uppercase tracking-widest font-medium transition-colors duration-300">
+                            Consultar Disponibilidade
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Ensaios em Família -->
+                <div class="bg-sand/50 border border-terracotta/15 rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-500 reveal reveal-delay-200">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center text-terracotta mb-6 shadow-sm">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Lifestyle &amp; Afeto</span>
+                        <h3 class="font-editorial text-3xl text-charcoal mt-1 mb-3">Ensaio em Família</h3>
+                        <p class="text-sm text-warmGray font-light leading-relaxed mb-6">
+                            No conforto do seu lar ou em um refúgio na natureza. Respeitamos o tempo das crianças para registrar brincadeiras e carinho.
+                        </p>
+                        <ul class="space-y-3 text-sm text-charcoal/90 font-light border-t border-terracotta/15 pt-6 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Sessão sem pressa (2h a 2h30 de duração)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Participação de avós e pets bem-vinda</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>80 fotografias editadas em alta resolução</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>
+                                <span>Opção de fotolivro linho diagramado</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-xs text-warmGray mb-1">Insvestimento</p>
+                        <p class="font-editorial text-3xl text-charcoal mb-6">Sob Consulta</p>
+                        <a href="#contato" data-package="Ensaio em Família" class="select-package-btn block w-full text-center py-3.5 rounded-full border border-charcoal text-charcoal hover:bg-charcoal hover:text-cream text-xs uppercase tracking-widest font-medium transition-colors duration-300">
+                            Agendar Família
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMO FUNCIONA ==================== -->
+  <section id="processo" class="py-24 md:py-32 px-6 md:px-12 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+        <span class="text-xs uppercase tracking-[.25em] text-terracotta font-medium">Do primeiro contato à memória pronta</span>
+        <h2 class="text-4xl sm:text-5xl mt-3 mb-4">Uma experiência leve, em cada etapa</h2>
+        <p class="text-warmGray font-light">Quero que você aproveite o momento. Por isso, cuido dos detalhes junto com você.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="p-7 bg-sand/60 rounded-2xl border border-terracotta/10 reveal"><span class="font-editorial text-4xl text-terracotta">01</span><h3 class="text-2xl mt-4 mb-2">Conversa inicial</h3><p class="text-sm text-warmGray font-light leading-relaxed">Conheço sua história, suas ideias, a data e o tipo de registro que você imagina.</p></article>
+        <article class="p-7 bg-sand/60 rounded-2xl border border-terracotta/10 reveal reveal-delay-100"><span class="font-editorial text-4xl text-terracotta">02</span><h3 class="text-2xl mt-4 mb-2">Planejamento</h3><p class="text-sm text-warmGray font-light leading-relaxed">Alinhamos local, horários, referências e todos os detalhes para que você se sinta seguro.</p></article>
+        <article class="p-7 bg-sand/60 rounded-2xl border border-terracotta/10 reveal reveal-delay-200"><span class="font-editorial text-4xl text-terracotta">03</span><h3 class="text-2xl mt-4 mb-2">O momento</h3><p class="text-sm text-warmGray font-light leading-relaxed">Conduzo tudo com leveza, respeitando o ritmo de vocês e deixando espaço para o espontâneo.</p></article>
+        <article class="p-7 bg-sand/60 rounded-2xl border border-terracotta/10 reveal reveal-delay-300"><span class="font-editorial text-4xl text-terracotta">04</span><h3 class="text-2xl mt-4 mb-2">Suas memórias</h3><p class="text-sm text-warmGray font-light leading-relaxed">Depois da curadoria e edição, você recebe suas fotografias em uma galeria online privada.</p></article>
+      </div>
+    </div>
+  </section>
+
+    <!-- ==================== DEPOIMENTOS ==================== -->
+    <section id="depoimentos" class="py-24 md:py-28 px-6 md:px-12 bg-sand">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3">
+                    Palavras de Carinho
+                </span>
+                <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">
+                    O que dizem os casais e famílias
+                </h2>
+            </div>
+
+            <!-- Testimonial Layout: Featured Card + Side List -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Featured Card (Main) -->
+                <div class="lg:col-span-7">
+                    <div id="featured-card" class="bg-cream rounded-3xl p-8 md:p-12 shadow-sm border border-terracotta/15 h-full transition-all duration-500">
+                        <!-- Content generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Side List -->
+                <div class="lg:col-span-5">
+                    <div class="bg-cream/50 rounded-2xl p-6 border border-terracotta/10 h-full">
+                        <h3 class="text-xs uppercase tracking-widest text-terracotta font-medium mb-4">Mais depoimentos</h3>
+                        <div id="side-list" class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                            <!-- List items generated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="flex items-center justify-center gap-4 mt-8 lg:hidden">
+                <button id="prev-testimonial" aria-label="Depoimento anterior" class="p-2.5 rounded-full border border-terracotta/25 text-charcoal hover:bg-terracotta hover:text-white hover:border-terracotta transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                
+                <div id="testimonial-dots" class="flex items-center gap-2">
+                    <!-- Dots generated via JS -->
+                </div>
+
+                <button id="next-testimonial" aria-label="Próximo depoimento" class="p-2.5 rounded-full border border-terracotta/25 text-charcoal hover:bg-terracotta hover:text-white hover:border-terracotta transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="py-24 md:py-32 px-6 md:px-12 bg-sand/60">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3">
+                    Dúvidas Frequentes
+                </span>
+                <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">
+                    Perguntas e Respostas
+                </h2>
+                <p class="text-warmGray font-light text-sm sm:text-base">
+                    Aqui estão as dúvidas mais comuns sobre meu trabalho. Se tiver outra pergunta, é só me chamar!
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">Você atende em outras cidades além de São Paulo?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Sim! Atendo em todo o Brasil. Para São Paulo e Grande SP, o atendimento é regular. Para o interior de São Paulo (Campinas, Jundiaí, Vinhedo, Piracicaba e região) e outros estados, trabalhamos com consulta prévia para viabilizar o deslocamento.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal reveal-delay-100 faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">Qual é o prazo de entrega das fotos?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Para casamentos, entrego uma prévia com 30 fotos em até 48 horas após o evento. A galeria completa fica pronta em até 15 dias úteis. Para ensaios, o prazo é de 10 a 15 dias úteis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal reveal-delay-200 faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">Quantas fotos são entregues?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Isso varia conforme o pacote e a duração do ensaio. Ensaios Golden Hour têm mínimo de 60 fotos. Ensaios em família têm cerca de 80 fotos. Casamentos incluem 400+ fotografias, todas editadas individualmente em alta resolução.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal reveal-delay-300 faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">Quais são as formas de pagamento?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Aceito PIX, transferência bancária e cartão de crédito (com parcelamento). Para casamentos, trabalhamos com contrato e reserva de data mediante pagamento de 50% de entrada.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">E se chover no dia do ensaio?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Sem problemas! Podemos reagendar sem custo adicional ou, se preferir, fazer o ensaio em local coberto. A chuva também pode criar fotos muito bonitas e românticas, se você estiver aberto a essa possibilidade.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="bg-cream rounded-2xl border border-terracotta/15 overflow-hidden reveal reveal-delay-100 faq-item">
+                    <button class="faq-toggle w-full px-6 md:px-8 py-5 flex items-center justify-between text-left">
+                        <span class="font-medium text-charcoal">Como funciona a reserva de data para casamentos?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-terracotta transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 md:px-8 pb-5 hidden">
+                        <p class="text-warmGray font-light text-sm leading-relaxed">
+                            Após nossa conversa inicial, envio uma proposta detalhada. Para confirmar a data, assinamos contrato e você paga 50% de entrada. O restante é parcelado conforme combinado, com vencimento próximo ao evento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTATO & AGENDAMENTO ==================== -->
+    <section id="contato" class="py-24 md:py-32 px-6 md:px-12 bg-cream">
+        <!-- Title Full Width -->
+        <div class="max-w-6xl mx-auto mb-12 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium block mb-3 text-center">
+                Vamos Conversar
+            </span>
+            <h2 class="font-editorial text-4xl sm:text-5xl text-charcoal leading-tight text-center">
+                Conte-me sobre o momento que você deseja guardar.
+            </h2>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            
+            <!-- Left Column: Direct Info & Socials -->
+            <div class="lg:col-span-5 reveal reveal-delay-100">
+                <p class="text-warmGray font-light leading-relaxed mb-8">
+                    Preencha o formulário ao lado com os detalhes iniciais ou, se preferir, me chame diretamente no WhatsApp. Respondo todas as mensagens em até 24 horas úteis.
+                </p>
+
+                <!-- Direct Contact Cards -->
+                <div class="space-y-4 mb-10">
+                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Helena!%20Gostaria%20de%20saber%20mais%20sobre%20seu%20trabalho%20fotogr%C3%A1fico." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-sand/70 hover:bg-sand border border-terracotta/15 transition-all group">
+                        <div class="w-11 h-11 rounded-full bg-cream flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-white transition-colors">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-warmGray">WhatsApp Direto</p>
+                            <p class="text-sm font-medium text-charcoal">(11) 99876-5432</p>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-sand/70 hover:bg-sand border border-terracotta/15 transition-all group">
+                        <div class="w-11 h-11 rounded-full bg-cream flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-white transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-warmGray">Instagram</p>
+                            <p class="text-sm font-medium text-charcoal">@helenaalmeidafotografia</p>
+                        </div>
+                    </a>
+
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-sand/70 border border-terracotta/15">
+                        <div class="w-11 h-11 rounded-full bg-cream flex items-center justify-center text-terracotta">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-warmGray">Base &amp; Destinos</p>
+                            <p class="text-sm font-medium text-charcoal">São Paulo, SP • Disponível para viagens</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Booking Form -->
+            <div class="lg:col-span-7 reveal reveal-delay-100">
+                <div class="bg-sand/60 border border-terracotta/15 rounded-3xl p-8 sm:p-10 shadow-sm">
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-2">Seu Nome *</label>
+                                <input type="text" id="name" name="name" required placeholder="Ex: Laura Vasconcelos" class="w-full px-4 py-3.5 rounded-xl bg-cream border border-terracotta/20 text-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-2">E-mail ou WhatsApp *</label>
+                                <input type="text" id="email" name="email" required placeholder="seu@email.com ou (11) 9..." class="w-full px-4 py-3.5 rounded-xl bg-cream border border-terracotta/20 text-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="session-type" class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-2">Tipo de Experiência *</label>
+                                <select id="session-type" name="session-type" class="w-full px-4 py-3.5 rounded-xl bg-cream border border-terracotta/20 text-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors">
+                                    <option value="Casamento Intimista">Casamento Intimista</option>
+                                    <option value="Ensaio em Família">Ensaio em Família</option>
+                                    <option value="Ensaio Golden Hour">Ensaio Golden Hour / Pré-Wedding</option>
+                                    <option value="Gestante & Maternidade">Gestante &amp; Maternidade</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="event-date" class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-2">Data Prevista</label>
+                                <input type="date" id="event-date" name="event-date" class="w-full px-4 py-3.5 rounded-xl bg-cream border border-terracotta/20 text-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs uppercase tracking-wider text-charcoal font-medium mb-2">Conte um pouco sobre vocês *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Onde será o casamento ou ensaio? Quem estará presente? Adoraria conhecer um pouco da história de vocês..." class="w-full px-4 py-3.5 rounded-xl bg-cream border border-terracotta/20 text-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span>Enviar Pedido de Orçamento</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <!-- Visual Feedback Confirmation Box (Hidden initially) -->
+                    <div id="form-feedback" class="hidden text-center py-10 px-4">
+                        <div class="w-16 h-16 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mx-auto mb-5">
+                            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-editorial text-3xl text-charcoal mb-2">Mensagem recebida com carinho!</h3>
+                        <p id="feedback-text" class="text-sm text-warmGray font-light max-w-md mx-auto leading-relaxed mb-6">
+                            Obrigada por compartilhar sua história comigo. Em breve entrarei em contato com uma proposta personalizada.
+                        </p>
+                        <button id="reset-form-btn" class="px-6 py-2.5 rounded-full border border-charcoal text-charcoal text-xs uppercase tracking-widest hover:bg-charcoal hover:text-cream transition-colors">
+                            Enviar outra mensagem
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-charcoal text-cream/80 py-14 px-6 md:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <a href="#inicio" class="font-editorial text-2xl text-cream tracking-wide">Helena Almeida</a>
+                <p class="text-xs text-cream/60 font-light mt-1">
+                    Fotografia documental de casamentos e famílias • Luz natural &amp; afeto.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest font-light">
+                <a href="#inicio" class="hover:text-terracotta transition-colors">Início</a>
+                <a href="#sobre" class="hover:text-terracotta transition-colors">Sobre</a>
+                <a href="#portfolio" class="hover:text-terracotta transition-colors">Portfólio</a>
+                <a href="#experiencias" class="hover:text-terracotta transition-colors">Experiências</a>
+                <a href="#contato" class="hover:text-terracotta transition-colors">Contato</a>
+            </div>
+
+            <div class="text-center md:text-right text-xs text-cream/50 font-light">
+                <p>&copy; <span id="current-year"></span> Helena Almeida Fotografia.</p>
+                <p class="mt-0.5">Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden bg-charcoal/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+        <button id="close-lightbox" aria-label="Fechar visualização" class="absolute top-6 right-6 text-cream/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto rounded-xl shadow-2xl object-contain">
+            <div class="text-center mt-4 text-cream">
+                <h3 id="lightbox-title" class="font-editorial text-2xl sm:text-3xl"></h3>
+                <p id="lightbox-location" class="text-xs uppercase tracking-widest text-terracotta mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Set Current Year in Footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* -----------------------------------------------------------
+               1. Sticky Transparent Header Transition on Scroll
+            ----------------------------------------------------------- */
+            const navbar = document.getElementById('navbar');
+            const navCta = document.getElementById('nav-cta');
+
+            const handleScroll = () => {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'text-charcoal', 'py-3.5');
+                    navbar.classList.remove('text-white', 'py-5');
+                    navCta.classList.remove('border-white/60');
+                    navCta.classList.add('border-charcoal', 'text-charcoal');
+                } else {
+                    navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'text-charcoal', 'py-3.5');
+                    navbar.classList.add('text-white', 'py-5');
+                    navCta.classList.add('border-white/60');
+                    navCta.classList.remove('border-charcoal', 'text-charcoal');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Run once on load
+
+            /* -----------------------------------------------------------
+               2. Mobile Menu Toggle
+            ----------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            /* -----------------------------------------------------------
+               3. IntersectionObserver for Smooth Scroll Reveal
+            ----------------------------------------------------------- */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* -----------------------------------------------------------
+               4. Interactive Portfolio Filtering
+            ----------------------------------------------------------- */
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update Active Button Style
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-charcoal', 'text-cream');
+                        b.classList.add('text-warmGray');
+                    });
+                    btn.classList.add('bg-charcoal', 'text-cream');
+                    btn.classList.remove('text-warmGray');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    galleryCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (selectedFilter === 'todos' || selectedFilter === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 20);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.96)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 280);
+                        }
+                    });
+                });
+            });
+
+            /* -----------------------------------------------------------
+               5. Lightbox Modal for Portfolio Images
+            ----------------------------------------------------------- */
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxLocation = document.getElementById('lightbox-location');
+            const closeLightboxBtn = document.getElementById('close-lightbox');
+
+            galleryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('img');
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    lightboxTitle.textContent = card.getAttribute('data-title');
+                    lightboxLocation.textContent = card.getAttribute('data-location');
+
+                    lightboxModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        lightboxModal.classList.remove('opacity-0');
+                    }, 10);
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeLightbox = () => {
+                lightboxModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    lightboxModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 300);
+            };
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+            /* -----------------------------------------------------------
+               6. Testimonials: Featured Card + Side List
+            ----------------------------------------------------------- */
+            const testimonials = [
+                {
+                    quote: "A Helena tem um dom raro de nos deixar completamente à vontade. Meu marido sempre teve vergonha de câmeras, mas durante todo o nosso casamento parecia que estávamos conversando com uma amiga querida. Quando vimos as fotos, choramos de emoção.",
+                    author: "Camila & Rafael Mendes",
+                    role: "Casamento no Campo — Outubro",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+                },
+                {
+                    quote: "Fizemos o ensaio de 1 ano do nosso filho em casa e foi a melhor escolha da vida. A Helena respeitou o soninho dele, brincou junto e capturou olhares que guardaremos para sempre na parede da sala.",
+                    author: "Juliana & Pedro Oliveira",
+                    role: "Ensaio Lifestyle em Família — Agosto",
+                    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80"
+                },
+                {
+                    quote: "A luz dourada do pôr do sol nas nossas fotos parece cena de cinema, mas sem perder a nossa essência. O cuidado desde a primeira reunião até a entrega da caixa com fotos impressas é impecável.",
+                    author: "Beatriz & Thiago Costa",
+                    role: "Pré-Wedding & Casamento na Praia — Dezembro",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                },
+                {
+                    quote: "A sensibilidade da Helena em capturar momentos que nem percebemos é única. Cada foto conta uma história, cada olhar tem significado. Foi a melhor decisão do nosso casamento.",
+                    author: "Mariana & Lucas Silva",
+                    role: "Elopement na Serra — Setembro",
+                    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
+                },
+                {
+                    quote: "Nossa família inteira chorou ao ver o ensaio. A Helena capturou a essência de cada um de nós, inclusive do nosso cachorro que é parte da família. Recomendo de olhos fechados!",
+                    author: "Família Ferreira",
+                    role: "Ensaio em Família — Julho",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
+                }
+            ];
+
+            let currentTestimonial = 0;
+            const featuredCard = document.getElementById('featured-card');
+            const sideList = document.getElementById('side-list');
+            const dotsContainer = document.getElementById('testimonial-dots');
+
+            // Render featured card
+            const renderFeaturedCard = (index) => {
+                const t = testimonials[index];
+                featuredCard.style.opacity = '0';
+                setTimeout(() => {
+                    featuredCard.innerHTML = `
+                        <i data-lucide="quote" class="w-12 h-12 text-terracotta/30 mb-6"></i>
+                        <div class="flex items-center gap-5 mb-6">
+                            <img 
+                                src="${t.avatar}" 
+                                alt="${t.author}"
+                                onerror="this.onerror=null;this.src='https://placehold.co/150x150/2C2A29/FAF8F5?text=${t.author.charAt(0)}';"
+                                class="w-20 h-20 rounded-full object-cover border-3 border-terracotta/30"
+                            >
+                            <div>
+                                <p class="text-lg font-medium text-charcoal">${t.author}</p>
+                                <p class="text-sm text-warmGray mt-1">${t.role}</p>
+                            </div>
+                        </div>
+                        <p class="font-editorial italic text-2xl md:text-3xl text-charcoal leading-relaxed">"${t.quote}"</p>
+                    `;
+                    featuredCard.style.opacity = '1';
+                    lucide.createIcons();
+                }, 200);
+            };
+
+            // Render side list
+            const renderSideList = () => {
+                sideList.innerHTML = '';
+                testimonials.forEach((t, index) => {
+                    if (index === currentTestimonial) return; // Skip current featured
+                    
+                    const item = document.createElement('button');
+                    item.className = 'w-full text-left p-4 rounded-xl bg-cream hover:bg-cream/80 border border-terracotta/10 hover:border-terracotta/30 transition-all group';
+                    item.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <img 
+                                src="${t.avatar}" 
+                                alt="${t.author}"
+                                onerror="this.onerror=null;this.src='https://placehold.co/150x150/2C2A29/FAF8F5?text=${t.author.charAt(0)}';"
+                                class="w-12 h-12 rounded-full object-cover border-2 border-terracotta/20"
+                            >
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-charcoal truncate">${t.author}</p>
+                                <p class="text-xs text-warmGray truncate">${t.role}</p>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta/30 group-hover:text-terracotta transition-colors"></i>
+                        </div>
+                    `;
+                    item.addEventListener('click', () => updateTestimonial(index));
+                    sideList.appendChild(item);
+                });
+                lucide.createIcons();
+            };
+
+            // Create dots for mobile
+            testimonials.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.setAttribute('aria-label', `Ver depoimento ${index + 1}`);
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 ${index === 0 ? 'bg-terracotta w-6' : 'bg-terracotta/30'}`;
+                dot.addEventListener('click', () => updateTestimonial(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const updateTestimonial = (index) => {
+                currentTestimonial = index;
+                renderFeaturedCard(index);
+                renderSideList();
+
+                // Update dots
+                Array.from(dotsContainer.children).forEach((dot, i) => {
+                    if (i === index) {
+                        dot.className = 'w-6 h-2.5 rounded-full bg-terracotta transition-all duration-300';
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-terracotta/30 transition-all duration-300';
+                    }
+                });
+            };
+
+            document.getElementById('prev-testimonial').addEventListener('click', () => {
+                const prev = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+                updateTestimonial(prev);
+            });
+
+            document.getElementById('next-testimonial').addEventListener('click', () => {
+                const next = (currentTestimonial + 1) % testimonials.length;
+                updateTestimonial(next);
+            });
+
+            // Initial render
+            renderFeaturedCard(0);
+            renderSideList();
+
+            /* -----------------------------------------------------------
+               7. FAQ Accordion
+            ----------------------------------------------------------- */
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('i');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // Close all other FAQs
+                    faqToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            const otherContent = otherToggle.nextElementSibling;
+                            const otherIcon = otherToggle.querySelector('i');
+                            otherContent.classList.add('hidden');
+                            otherIcon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Toggle current FAQ
+                    if (isOpen) {
+                        content.classList.add('hidden');
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            /* -----------------------------------------------------------
+               8. Package Pre-selection & Interactive Contact Form
+            ----------------------------------------------------------- */
+            const packageButtons = document.querySelectorAll('.select-package-btn');
+            const sessionSelect = document.getElementById('session-type');
+
+            packageButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const chosenPackage = btn.getAttribute('data-package');
+                    if (chosenPackage) {
+                        sessionSelect.value = chosenPackage;
+                    }
+                });
+            });
+
+            const bookingForm = document.getElementById('booking-form');
+            const formFeedback = document.getElementById('form-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userName = document.getElementById('name').value.trim();
+                const sessionType = sessionSelect.value;
+
+                feedbackText.textContent = `Obrigada, ${userName}! Recebi seu interesse em "${sessionType}" e responderei em até 24 horas úteis com todos os detalhes e disponibilidade.`;
+
+                bookingForm.classList.add('hidden');
+                formFeedback.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                bookingForm.reset();
+                formFeedback.classList.add('hidden');
+                bookingForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
